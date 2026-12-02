@@ -1,0 +1,180 @@
+{
+  "session_id": "20261129T183108Z-10b469de",
+  "project_path": "D:\\sw\\ai-weekly\\ai-error-explainer\\examples\\discount_bug",
+  "created_at": "2026-11-29T18:31:10+00:00",
+  "failure": {
+    "exception_type": "AssertionError",
+    "message": "assert 20.0 == 80\n+  where 20.0 = calculate_discount(100, 20)",
+    "test_name": "test_calculate_discount",
+    "file_path": "tests/test_discount.py",
+    "line_number": 5,
+    "stack_frames": [
+      {
+        "file_path": "tests/test_discount.py",
+        "line_number": 5,
+        "function": null,
+        "code": "assert calculate_discount(100, 20) == 80"
+      }
+    ],
+    "stdout": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n___________________________ test_calculate_discount ___________________________\r\n\r\n    def test_calculate_discount():\r\n>       assert calculate_discount(100, 20) == 80\r\nE       assert 20.0 == 80\r\nE        +  where 20.0 = calculate_discount(100, 20)\r\n\r\ntests\\test_discount.py:5: AssertionError\r\n_____________________ test_zero_discount_keeps_the_price ______________________\r\n\r\n    def test_zero_discount_keeps_the_price():\r\n>       assert calculate_discount(50, 0) == 50\r\nE       assert 0.0 == 50\r\nE        +  where 0.0 = calculate_discount(50, 0)\r\n\r\ntests\\test_discount.py:9: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/test_discount.py::test_calculate_discount - assert 20.0 == 80\r\nFAILED tests/test_discount.py::test_zero_discount_keeps_the_price - assert 0....\r\n2 failed in 0.14s\r\n",
+    "stderr": "",
+    "exit_code": 1,
+    "category": "assertion",
+    "raw_output": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n___________________________ test_calculate_discount ___________________________\r\n\r\n    def test_calculate_discount():\r\n>       assert calculate_discount(100, 20) == 80\r\nE       assert 20.0 == 80\r\nE        +  where 20.0 = calculate_discount(100, 20)\r\n\r\ntests\\test_discount.py:5: AssertionError\r\n_____________________ test_zero_discount_keeps_the_price ______________________\r\n\r\n    def test_zero_discount_keeps_the_price():\r\n>       assert calculate_discount(50, 0) == 50\r\nE       assert 0.0 == 50\r\nE        +  where 0.0 = calculate_discount(50, 0)\r\n\r\ntests\\test_discount.py:9: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/test_discount.py::test_calculate_discount - assert 20.0 == 80\r\nFAILED tests/test_discount.py::test_zero_discount_keeps_the_price - assert 0....\r\n2 failed in 0.14s\r\n",
+    "nodeid": "tests/test_discount.py::test_calculate_discount",
+    "assertion_actual": "20.0",
+    "assertion_expected": "80",
+    "related_nodeids": [
+      "tests/test_discount.py::test_zero_discount_keeps_the_price"
+    ]
+  },
+  "diagnosis": {
+    "summary": "Subtract the percentage amount from the original value.",
+    "root_cause": "calculate_discount calculates the discount amount rather than the price after applying the discount. The failing inputs produce 20.0, and the test expects 80.",
+    "status": "confirmed",
+    "confidence": "confirmed",
+    "evidence": [
+      {
+        "evidence_id": "E1",
+        "file_path": "discount.py",
+        "start_line": 1,
+        "end_line": 2,
+        "excerpt": "def calculate_discount(price, discount):\n    return price * discount / 100",
+        "explanation": "This is the definition of calculate_discount."
+      },
+      {
+        "evidence_id": "E2",
+        "file_path": "tests/test_discount.py",
+        "start_line": 4,
+        "end_line": 5,
+        "excerpt": "def test_calculate_discount():\n    assert calculate_discount(100, 20) == 80",
+        "explanation": "This test states the expected behavior."
+      }
+    ],
+    "alternative_hypotheses": [],
+    "affected_files": [
+      "discount.py"
+    ],
+    "unresolved_questions": [],
+    "execution_path": "The failing test reaches calculate_discount(100, 20) in discount.py.",
+    "facts": [
+      "The failure reports AssertionError: assert 20.0 == 80",
+      "The test calls calculate_discount(100, 20) and expects 80.",
+      "Reading calculate_discount returns 20.0 for those inputs."
+    ],
+    "assumptions": [
+      "The failing test is the behavior the change should restore.",
+      "A single example can rule out edits that do not fit it, and it cannot prove the edit is unique."
+    ]
+  },
+  "proposed_patch": {
+    "summary": "Subtract the percentage amount from the original value.",
+    "unified_diff": "--- a/discount.py\n+++ b/discount.py\n@@ -1,2 +1,2 @@\n def calculate_discount(price, discount):\n-    return price * discount / 100\n+    return price - price * discount / 100\n",
+    "affected_files": [
+      "discount.py"
+    ],
+    "rationale": "calculate_discount calculates the discount amount rather than the price after applying the discount. The failing inputs produce 20.0, and the test expects 80.",
+    "risks": [
+      "The edit was checked against the failing example.",
+      "A passing targeted test does not show that every caller still behaves as intended.",
+      "The diff adds 1 line(s) and removes 1 line(s)."
+    ],
+    "applied": true,
+    "patch_hash": "1833d03f73d3cd0925ff18a3837c69cf723fc99c097249812c002ffe7dcc3d34",
+    "applies_cleanly": true
+  },
+  "baseline_results": [
+    {
+      "command": "pytest tests/test_discount.py -q",
+      "status": "failed",
+      "exit_code": 1,
+      "duration_seconds": 1.094,
+      "stdout": "FF                                                                       [100%]\r\n================================== FAILURES ===================================\r\n___________________________ test_calculate_discount ___________________________\r\n\r\n    def test_calculate_discount():\r\n>       assert calculate_discount(100, 20) == 80\r\nE       assert 20.0 == 80\r\nE        +  where 20.0 = calculate_discount(100, 20)\r\n\r\ntests\\test_discount.py:5: AssertionError\r\n_____________________ test_zero_discount_keeps_the_price ______________________\r\n\r\n    def test_zero_discount_keeps_the_price():\r\n>       assert calculate_discount(50, 0) == 50\r\nE       assert 0.0 == 50\r\nE        +  where 0.0 = calculate_discount(50, 0)\r\n\r\ntests\\test_discount.py:9: AssertionError\r\n=========================== short test summary info ===========================\r\nFAILED tests/test_discount.py::test_calculate_discount - assert 20.0 == 80\r\nFAILED tests/test_discount.py::test_zero_discount_keeps_the_price - assert 0....\r\n2 failed in 0.14s\r\n",
+      "stderr": "",
+      "tests_passed": null,
+      "tests_failed": 2,
+      "tests_skipped": null,
+      "stage": "baseline",
+      "note": ""
+    }
+  ],
+  "verification_results": [
+    {
+      "command": "pytest tests/test_discount.py::test_calculate_discount -q --tb=short",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 0.797,
+      "stdout": ".                                                                        [100%]\r\n1 passed in 0.02s\r\n",
+      "stderr": "",
+      "tests_passed": 1,
+      "tests_failed": null,
+      "tests_skipped": null,
+      "stage": "targeted",
+      "note": ""
+    },
+    {
+      "command": "pytest tests/test_discount.py -q --tb=line -k \"not test_calculate_discount\"",
+      "status": "passed",
+      "exit_code": 0,
+      "duration_seconds": 0.781,
+      "stdout": ".                                                                        [100%]\r\n1 passed, 1 deselected in 0.02s\r\n",
+      "stderr": "",
+      "tests_passed": 1,
+      "tests_failed": null,
+      "tests_skipped": null,
+      "stage": "regression",
+      "note": ""
+    }
+  ],
+  "verification_scope": "regression",
+  "limitations": [
+    "Workspace mode copies the project and runs the command with a timeout and a scrubbed environment. It is not a security sandbox. Network access is not blocked in this mode.",
+    "CPU and memory caps are not enforced for workspace mode on Windows.",
+    "A passing targeted test does not show that the rest of the project is free of regressions.",
+    "A passing test suite does not prove the bug is completely fixed."
+  ],
+  "project": {
+    "root": "D:\\sw\\ai-weekly\\ai-error-explainer\\examples\\discount_bug",
+    "python_files": [
+      "discount.py",
+      "tests/test_discount.py"
+    ],
+    "test_files": [
+      "tests/test_discount.py"
+    ],
+    "dependency_files": [],
+    "test_framework": "pytest",
+    "file_count": 5,
+    "revision": null,
+    "file_hashes": {
+      "discount.py": "731f1dc12ee99914a1203f64062e32d01f2fe8842884d75a78372365ce622104",
+      "tests/test_discount.py": "3ad45c65f55aa5b13e648c1868b97e446a698808839dff95386fcce90dde2701"
+    },
+    "dependencies": []
+  },
+  "environment": {
+    "python_version": "3.12.10",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "pytest_version": "8.4.0",
+    "execution_mode": "workspace",
+    "isolation": "workspace_copy",
+    "isolation_limitations": [
+      "Workspace mode copies the project and runs the command with a timeout and a scrubbed environment. It is not a security sandbox. Network access is not blocked in this mode.",
+      "CPU and memory caps are not enforced for workspace mode on Windows.",
+      "A passing targeted test does not show that the rest of the project is free of regressions.",
+      "A passing test suite does not prove the bug is completely fixed."
+    ],
+    "config_identifiers": [
+      "EXPLAINER_PROVIDER=heuristic",
+      "XAI_MODEL=grok-4.7",
+      "XAI_API_KEY=unset"
+    ]
+  },
+  "patch_status": "applied",
+  "verified": true,
+  "commands": [
+    "pytest tests/test_discount.py -q",
+    "pytest tests/test_discount.py::test_calculate_discount -q --tb=short",
+    "pytest tests/test_discount.py -q --tb=line -k \"not test_calculate_discount\""
+  ]
+}

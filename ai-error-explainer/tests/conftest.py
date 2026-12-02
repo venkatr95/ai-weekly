@@ -1,0 +1,7 @@
+"""Shared paths for the explainer tests."""
+
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "examples"
+FIXTURES = EXAMPLES / "fixtures"

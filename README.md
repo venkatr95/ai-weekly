@@ -15,6 +15,7 @@ A collection of local Python AI agents and tools. Each project is self-contained
 | 7 | [email-to-action-agent](./email-to-action-agent/) | Turns a pasted email or thread into a validated action list with owners, deadlines, questions, and a draft reply that does not accept commitments. `streamlit run streamlit_app.py` opens the same analyzer in the browser |
 | 8 | [personal-document-change-detector](./personal-document-change-detector/) | Compares two document versions (PDF, DOCX, TXT, Markdown), classifies meaningful changes, and explains review priorities. `streamlit run streamlit_app.py` opens the same comparator in the browser |
 | 9 | [meeting-memory-agent](./meeting-memory-agent/) | Turns meeting transcripts and recordings into a searchable record of decisions, commitments, and unresolved questions. Answers cite the meeting, speaker, and timestamp, or abstain |
+| 10 | [ai-error-explainer](./ai-error-explainer/) | Diagnoses a failing pytest test from the traceback and the source, proposes one minimal diff, and reports the exit codes from an isolated rerun |
 
 ## Style
 
@@ -26,7 +27,7 @@ Projects 1–3 follow the flat script style in [`.agents/skills/local-python-pro
 - `python extract.py` / `python rag.py` — no servers
 - Multi-provider LLM support via `LLM_PROVIDER` env var (Gemini, Anthropic, OpenAI, Grok)
 
-[rag-agent](./rag-agent/) is a FastAPI service with a local Streamlit page over the same pipeline. [evidence-only-research-agent](./evidence-only-research-agent/), [ai-answer-auditor](./ai-answer-auditor/), [email-to-action-agent](./email-to-action-agent/), [personal-document-change-detector](./personal-document-change-detector/), and [meeting-memory-agent](./meeting-memory-agent/) are `src/` packages with a `cli.py`. Each of those documents its own layout in its README.
+[rag-agent](./rag-agent/) is a FastAPI service with a local Streamlit page over the same pipeline. [evidence-only-research-agent](./evidence-only-research-agent/), [ai-answer-auditor](./ai-answer-auditor/), [email-to-action-agent](./email-to-action-agent/), [personal-document-change-detector](./personal-document-change-detector/), [meeting-memory-agent](./meeting-memory-agent/), and [ai-error-explainer](./ai-error-explainer/) are `src/` packages with a `cli.py`. Each of those documents its own layout in its README.
 
 ## Quick start (projects 1–3)
 
@@ -103,4 +104,13 @@ py -m venv .venv
 pip install -r requirements.txt
 python cli.py compare --old examples/documents/employment_v1.md --new examples/documents/employment_v2.md
 streamlit run streamlit_app.py
+```
+
+[ai-error-explainer](./ai-error-explainer/) explains a failing pytest test and checks a proposed patch in an isolated copy. The default checker is offline and does not run project code until you pass `--execution`:
+
+```bash
+cd ai-error-explainer
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python cli.py diagnose --project examples/discount_bug --test-command "pytest tests/test_discount.py -q" --execution workspace --auto-apply
 ```
