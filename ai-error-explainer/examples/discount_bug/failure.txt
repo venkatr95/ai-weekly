@@ -1,0 +1,15 @@
+================================== FAILURES ===================================
+___________________________ test_calculate_discount ___________________________
+tests\test_discount.py:5: in test_calculate_discount
+    assert calculate_discount(100, 20) == 80
+E   assert 20.0 == 80
+E    +  where 20.0 = calculate_discount(100, 20)
+_____________________ test_zero_discount_keeps_the_price ______________________
+tests\test_discount.py:9: in test_zero_discount_keeps_the_price
+    assert calculate_discount(50, 0) == 50
+E   assert 0.0 == 50
+E    +  where 0.0 = calculate_discount(50, 0)
+=========================== short test summary info ===========================
+FAILED tests/test_discount.py::test_calculate_discount - assert 20.0 == 80
+FAILED tests/test_discount.py::test_zero_discount_keeps_the_price - assert 0.0 == 50
+============================== 2 failed in 0.24s ===============================

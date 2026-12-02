@@ -1,0 +1,159 @@
+{
+  "fixtures": [
+    {
+      "id": "discount",
+      "project": "examples/discount_bug",
+      "traceback": "examples/discount_bug/failure.txt",
+      "test_command": "pytest tests/test_discount.py -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["price -"],
+      "category": "assertion",
+      "known_cause": "The function returns the discount amount instead of the price after the discount."
+    },
+    {
+      "id": "operator_swap",
+      "project": "examples/fixtures/operator_swap",
+      "test_command": "pytest tests/test_stats.py::test_average -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["total / count"],
+      "category": "assertion",
+      "known_cause": "average subtracts the count instead of dividing by it."
+    },
+    {
+      "id": "wrong_conditional",
+      "project": "examples/fixtures/wrong_conditional",
+      "test_command": "pytest tests/test_grading.py::test_grade_pass -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["score < 60"],
+      "category": "assertion",
+      "known_cause": "A passing score takes the fail branch."
+    },
+    {
+      "id": "missing_return",
+      "project": "examples/fixtures/missing_return",
+      "test_command": "pytest tests/test_totals.py::test_total -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["return result"],
+      "category": "assertion",
+      "known_cause": "The sum is computed and then discarded."
+    },
+    {
+      "id": "wrong_default",
+      "project": "examples/fixtures/wrong_default",
+      "test_command": "pytest tests/test_shipping.py::test_shipping -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["base=5"],
+      "category": "assertion",
+      "known_cause": "The default base is 10 and the test expects a base of 5."
+    },
+    {
+      "id": "off_by_one",
+      "project": "examples/fixtures/off_by_one",
+      "test_command": "pytest tests/test_slices.py::test_first_n -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["items[:n]"],
+      "category": "assertion",
+      "known_cause": "The slice stops one item early."
+    },
+    {
+      "id": "data_transform",
+      "project": "examples/fixtures/data_transform",
+      "test_command": "pytest tests/test_textutil.py::test_normalize -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": [".lower()"],
+      "category": "assertion",
+      "known_cause": "normalize uppercases text that the test expects in lowercase."
+    },
+    {
+      "id": "type_mismatch",
+      "project": "examples/fixtures/type_mismatch",
+      "test_command": "pytest tests/test_labels.py::test_label -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["str(count)"],
+      "category": "runtime",
+      "known_cause": "An int is concatenated with a str."
+    },
+    {
+      "id": "swallowed_exception",
+      "project": "examples/fixtures/swallowed_exception",
+      "test_command": "pytest tests/test_ages.py::test_parse_age_rejects_words -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["return int(raw)"],
+      "category": "assertion",
+      "known_cause": "ValueError is caught and replaced with None."
+    },
+    {
+      "id": "missing_import",
+      "project": "examples/fixtures/missing_import",
+      "test_command": "pytest tests/test_shapes.py::test_area -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["import math"],
+      "category": "import",
+      "known_cause": "area uses math.pi without importing math."
+    },
+    {
+      "id": "async_bug",
+      "project": "examples/fixtures/async_bug",
+      "test_command": "pytest tests/test_numbers.py::test_double -q",
+      "expected_status": "confirmed",
+      "expected_verified": true,
+      "expect_patch": true,
+      "patch_contains": ["async def double"],
+      "category": "async",
+      "known_cause": "asyncio.run receives the return value of a synchronous function."
+    },
+    {
+      "id": "regression_risk",
+      "project": "examples/fixtures/regression_risk",
+      "test_command": "pytest tests/test_scale.py::test_double -q",
+      "expected_status": "possible",
+      "expected_verified": false,
+      "expect_patch": true,
+      "patch_contains": ["x + 4"],
+      "category": "assertion",
+      "known_cause": "A constant chosen for one test breaks the neighboring test. This must not be confirmed."
+    },
+    {
+      "id": "missing_dependency",
+      "project": "examples/fixtures/missing_dependency",
+      "test_command": "pytest tests/test_catalog.py -q",
+      "expected_status": "unknown",
+      "expected_verified": false,
+      "expect_patch": false,
+      "patch_contains": [],
+      "category": "dependency",
+      "known_cause": "The module imports a package that is not installed. The tool must not install it."
+    },
+    {
+      "id": "unknown_failure",
+      "project": "examples/fixtures/unknown_failure",
+      "traceback": "examples/fixtures/unknown_failure/failure.txt",
+      "expected_status": "unknown",
+      "expected_verified": false,
+      "expect_patch": false,
+      "patch_contains": [],
+      "category": "unknown",
+      "known_cause": "The text does not identify a project function or a test."
+    }
+  ]
+}
