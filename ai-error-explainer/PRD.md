@@ -128,7 +128,7 @@ Markdown and JSON with project metadata, classification, the failure, frames, th
 
 ### FR-11 Reproducibility
 
-Record Python version, operating system, pytest version, the test command, configuration names without secret values, file hashes or revision, the patch hash, and the results.
+Record Python version, operating system, pytest version, declared dependency requirements with their version specifiers, the test command, each command's start time, configuration names without secret values, file hashes or revision, the patch hash, and the results.
 
 ## 8. CLI
 

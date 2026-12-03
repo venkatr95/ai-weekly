@@ -1,4 +1,4 @@
-"""Read dependency names from project metadata without installing anything."""
+"""Read declared requirements from project metadata without installing anything."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import re
 import tomllib
 from pathlib import Path
 
-_REQUIREMENT = re.compile(r"^\s*([A-Za-z0-9_.-]+)")
+_NAME = re.compile(r"([A-Za-z0-9][A-Za-z0-9_.-]*)")
 
 
 def dependency_files(root: Path) -> list[Path]:
@@ -14,17 +14,23 @@ def dependency_files(root: Path) -> list[Path]:
     return [root / name for name in names if (root / name).is_file()]
 
 
+def requirement_name(spec: str) -> str:
+    """Distribution name from a requirement, without the version or extras."""
+
+    match = _NAME.search(spec)
+    return match.group(1) if match else spec.strip()
+
+
 def declared_dependencies(root: Path) -> list[str]:
+    """Requirement strings, including version specifiers, extras, and markers."""
+
     packages: list[str] = []
     requirements = root / "requirements.txt"
     if requirements.is_file():
         for raw in requirements.read_text(encoding="utf-8", errors="replace").splitlines():
-            line = raw.strip()
-            if not line or line.startswith("#") or line.startswith("-"):
-                continue
-            match = _REQUIREMENT.match(line)
-            if match:
-                packages.append(match.group(1))
+            spec = _requirement_line(raw)
+            if spec is not None:
+                packages.append(spec)
     pyproject = root / "pyproject.toml"
     if pyproject.is_file():
         try:
@@ -36,18 +42,40 @@ def declared_dependencies(root: Path) -> list[str]:
         if isinstance(deps, list):
             for item in deps:
                 if isinstance(item, str):
-                    match = _REQUIREMENT.match(item)
-                    if match:
-                        packages.append(match.group(1))
+                    spec = item.strip()
+                    if spec:
+                        packages.append(spec)
     seen: set[str] = set()
     ordered: list[str] = []
-    for name in packages:
-        key = name.lower()
-        if key in seen:
+    for spec in packages:
+        key = requirement_name(spec).lower()
+        if not key or key in seen:
             continue
         seen.add(key)
-        ordered.append(name)
+        ordered.append(spec)
     return ordered
+
+
+def _requirement_line(raw: str) -> str | None:
+    text = _strip_comment(raw).strip()
+    if not text or text.startswith("#") or text.startswith("-"):
+        return None
+    if _NAME.search(text) is None:
+        return None
+    return text
+
+
+def _strip_comment(raw: str) -> str:
+    quote: str | None = None
+    for index, char in enumerate(raw):
+        if char in {"'", '"'}:
+            if quote == char:
+                quote = None
+            elif quote is None:
+                quote = char
+        elif char == "#" and quote is None:
+            return raw[:index]
+    return raw
 
 
 def detect_test_framework(root: Path, python_files: list[Path]) -> str | None:
@@ -67,6 +95,6 @@ def detect_test_framework(root: Path, python_files: list[Path]) -> str | None:
         name = path.name
         if name.startswith("test_") or name.endswith("_test.py") or relative.startswith("tests/"):
             return "pytest"
-    if any(name.lower() == "pytest" for name in declared_dependencies(root)):
+    if any(requirement_name(spec).lower() == "pytest" for spec in declared_dependencies(root)):
         return "pytest"
     return None

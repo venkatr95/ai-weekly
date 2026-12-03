@@ -26,6 +26,7 @@ class TestExecutionResult(BaseModel):
     status: TestStatus
     exit_code: int | None = None
     duration_seconds: float = 0
+    started_at: str = ""
     stdout: str = ""
     stderr: str = ""
     tests_passed: int | None = None

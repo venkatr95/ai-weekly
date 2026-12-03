@@ -41,7 +41,7 @@ Sessions for that command go to `.ai-error-explainer/evaluation` inside the proj
 | Regression | A failed neighbor blocks `confirmed`. The scale fixture expects that outcome. |
 | Minimality | Any patch that names a test file fails the patch check. |
 | Abstention | `missing_dependency` and `unknown_failure` must propose no patch. |
-| Reproducibility | The report stores the Python version, platform, pytest version, command, exit code, and patch hash. |
+| Reproducibility | The report stores the Python version, platform, pytest version, declared dependency requirements, command, start time, exit code, and patch hash. |
 
 The percentage of tests made green is not the objective. A diff that changes an assertion, deletes a test, or only fits one contradictory example does not count as a successful fix.
 

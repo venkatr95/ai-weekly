@@ -6,7 +6,7 @@ from pydantic import ValidationError
 from ai_error_explainer.execution.resource_limits import SUITE_LIMIT, TARGETED_LIMIT
 from ai_error_explainer.reporting.markdown_report import render_markdown
 from ai_error_explainer.schemas.diagnosis import CauseStatus, Diagnosis
-from ai_error_explainer.schemas.execution import TestExecutionResult, TestStatus
+from ai_error_explainer.schemas.execution import ProjectMetadata, TestExecutionResult, TestStatus
 from ai_error_explainer.schemas.failure import Failure, FailureCategory
 from ai_error_explainer.schemas.report import DiagnosisReport
 
@@ -92,6 +92,22 @@ def test_markdown_prints_passed_only_for_exit_zero() -> None:
     rendered = render_markdown(ran)
     assert "PASSED pytest tests/test_discount.py::test_calculate_discount -q" in rendered
     assert "Verification: the targeted test passed" in rendered
+
+
+def test_markdown_records_start_time_and_dependency_requirements() -> None:
+    report = _report(CauseStatus.likely, False, [])
+    report.baseline_results[0].started_at = "2026-12-03T01:02:03+00:00"
+    report.project = ProjectMetadata(
+        root="examples/discount_bug",
+        python_files=["discount.py"],
+        test_files=["tests/test_discount.py"],
+        dependency_files=["requirements.txt"],
+        file_count=2,
+        dependencies=["pytest==8.4.0", "typer>=0.12"],
+    )
+    rendered = render_markdown(report)
+    assert "Started: 2026-12-03T01:02:03+00:00" in rendered
+    assert "Dependencies: pytest==8.4.0, typer>=0.12" in rendered
 
 
 def test_a_failed_result_with_the_word_passed_in_output_is_not_labeled_passed() -> None:

@@ -59,6 +59,7 @@ def run_test_command(
         completed.stderr,
         completed.duration_seconds,
         completed.timed_out,
+        completed.started_at,
     )
 
 
@@ -70,6 +71,7 @@ def classify_completed(
     stderr: str,
     duration: float,
     timed_out: bool,
+    started_at: str = "",
 ) -> TestExecutionResult:
     combined = f"{stdout}\n{stderr}"
     counts = parse_counts(combined)
@@ -93,6 +95,7 @@ def classify_completed(
         status=status,
         exit_code=exit_code,
         duration_seconds=round(duration, 3),
+        started_at=started_at,
         stdout=_trim(stdout),
         stderr=_trim(stderr),
         tests_passed=counts["passed"] or None,

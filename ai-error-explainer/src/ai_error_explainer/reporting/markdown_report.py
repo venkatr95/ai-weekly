@@ -134,6 +134,10 @@ def render_markdown(report: DiagnosisReport) -> str:
     if report.project is not None:
         lines.append(f"- Project revision: {report.project.revision or 'not a git root'}")
         lines.append(f"- Indexed Python files: {len(report.project.python_files)}")
+        if report.project.dependencies:
+            lines.append(f"- Dependencies: {', '.join(report.project.dependencies)}")
+        else:
+            lines.append("- Dependencies: none declared")
         if patch is not None and patch.patch_hash:
             lines.append(f"- Patch sha256: `{patch.patch_hash}`")
     lines.append("")
@@ -156,6 +160,8 @@ def _stage(title: str, results: list[TestExecutionResult]) -> list[str]:
         else:
             lines.append(f"Exit code: {result.exit_code}")
         lines.append(f"Duration: {result.duration_seconds}s")
+        if result.started_at:
+            lines.append(f"Started: {result.started_at}")
         if result.tests_passed is not None or result.tests_failed is not None:
             lines.append(
                 "Counts: "

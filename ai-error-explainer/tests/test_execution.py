@@ -13,9 +13,19 @@ from ai_error_explainer.schemas.execution import TestStatus
 
 
 def test_classify_exit_codes() -> None:
-    passed = classify_completed("pytest", "targeted", 0, "1 passed", "", 0.1, False)
+    passed = classify_completed(
+        "pytest",
+        "targeted",
+        0,
+        "1 passed",
+        "",
+        0.1,
+        False,
+        "2026-12-03T00:00:00+00:00",
+    )
     assert passed.status == TestStatus.passed
     assert passed.tests_passed == 1
+    assert passed.started_at == "2026-12-03T00:00:00+00:00"
 
     missing = classify_completed("pytest", "targeted", 5, "no tests ran", "", 0.1, False)
     assert missing.status == TestStatus.not_run
@@ -83,3 +93,4 @@ def test_timeout_kills_a_sleeping_test(tmp_path: Path) -> None:
     )
     assert result.status == TestStatus.timed_out
     assert result.duration_seconds < 15
+    assert result.started_at.endswith("+00:00")

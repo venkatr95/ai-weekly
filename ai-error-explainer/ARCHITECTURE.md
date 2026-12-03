@@ -12,7 +12,7 @@ src/ai_error_explainer/
   providers.py           Responses API prose rewrite
   security.py            env scrub, path jail, command allow-list
   evaluation.py          fixture scores
-  project/               scan, gitignore, dependency names, hashes
+  project/               scan, gitignore, dependency requirements, hashes
   failures/              pytest and traceback parsers, categories
   analysis/              AST, symbols, evidence, interpreter, mutations
   patches/               unified diff, apply, review

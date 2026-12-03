@@ -8,6 +8,7 @@ import subprocess
 import sys
 import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 
 from ai_error_explainer.security import scrub_env
@@ -25,9 +26,15 @@ class ProcessResult:
     stderr: str
     duration_seconds: float
     timed_out: bool
+    started_at: str
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
 
 def run_argv(argv: list[str], cwd: Path, timeout: float, env: dict[str, str] | None = None) -> ProcessResult:
+    started_at = utc_now()
     started = time.monotonic()
     child_env = env if env is not None else scrub_env()
     logger.info("run %s cwd=%s timeout=%s", argv, cwd, timeout)
@@ -42,7 +49,7 @@ def run_argv(argv: list[str], cwd: Path, timeout: float, env: dict[str, str] | N
             creationflags=flags,
         )
     except FileNotFoundError as exc:
-        return ProcessResult(argv, None, "", str(exc), time.monotonic() - started, False)
+        return ProcessResult(argv, None, "", str(exc), time.monotonic() - started, False, started_at)
     try:
         out, err = process.communicate(timeout=timeout)
         return ProcessResult(
@@ -52,6 +59,7 @@ def run_argv(argv: list[str], cwd: Path, timeout: float, env: dict[str, str] | N
             _decode(err),
             time.monotonic() - started,
             False,
+            started_at,
         )
     except subprocess.TimeoutExpired:
         _kill_tree(process)
@@ -60,7 +68,7 @@ def run_argv(argv: list[str], cwd: Path, timeout: float, env: dict[str, str] | N
         except subprocess.TimeoutExpired:
             process.kill()
             out, err = process.communicate()
-        return ProcessResult(argv, None, _decode(out), _decode(err), time.monotonic() - started, True)
+        return ProcessResult(argv, None, _decode(out), _decode(err), time.monotonic() - started, True, started_at)
 
 
 def _kill_tree(process: subprocess.Popen) -> None:
