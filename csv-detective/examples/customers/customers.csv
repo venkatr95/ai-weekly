@@ -1,0 +1,5 @@
+customer_id,name,region,email
+1001,Ada,North,ada@example.com
+1002,Grace,north,grace@example.com
+1002,Grace,South,
+1003,Lin, North ,lin@example.com

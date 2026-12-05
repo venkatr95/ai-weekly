@@ -1,0 +1,37 @@
+{
+  "datasets": [
+    {
+      "id": "sales",
+      "path": "sales/sales.csv",
+      "numeric_checks": [
+        {"column": "units", "statistic": "median", "value": 10}
+      ],
+      "expected_outliers": [
+        {"column": "units", "rows": [8], "closed": true},
+        {"column": "revenue", "rows": [8], "closed": true}
+      ],
+      "expected_relationships": [
+        {"columns": ["units", "revenue"], "method": "pearson"}
+      ],
+      "expected_trend": "insufficient_history"
+    },
+    {
+      "id": "customers",
+      "path": "customers/customers.csv",
+      "expected_issues": [
+        {"method": "duplicate_identifier", "column": "customer_id"},
+        {"method": "missing_rate", "column": "email"},
+        {"method": "category_case", "column": "region"},
+        {"method": "category_whitespace", "column": "region"}
+      ]
+    },
+    {
+      "id": "inventory",
+      "path": "inventory/inventory.csv",
+      "expected_issues": [
+        {"method": "mixed_type", "column": "quantity"},
+        {"method": "category_case", "column": "status"}
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@ A collection of local Python AI agents and tools. Each project is self-contained
 | 8 | [personal-document-change-detector](./personal-document-change-detector/) | Compares two document versions (PDF, DOCX, TXT, Markdown), classifies meaningful changes, and explains review priorities. `streamlit run streamlit_app.py` opens the same comparator in the browser |
 | 9 | [meeting-memory-agent](./meeting-memory-agent/) | Turns meeting transcripts and recordings into a searchable record of decisions, commitments, and unresolved questions. Answers cite the meeting, speaker, and timestamp, or abstain |
 | 10 | [ai-error-explainer](./ai-error-explainer/) | Diagnoses a failing pytest test from the traceback and the source, proposes one minimal diff, and reports the exit codes from an isolated rerun |
+| 11 | [csv-detective](./csv-detective/) | Profiles a CSV, explains unusual values and data-quality issues from calculated evidence, and writes a Markdown or JSON report. The default run does not call a model |
 
 ## Style
 
@@ -113,4 +114,13 @@ cd ai-error-explainer
 py -3 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 .\.venv\Scripts\python cli.py diagnose --project examples/discount_bug --test-command "pytest tests/test_discount.py -q" --execution workspace --auto-apply
+```
+
+[csv-detective](./csv-detective/) profiles a CSV and reports unusual values from Python calculations. The default wording does not call a model:
+
+```bash
+cd csv-detective
+py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python csv_detective.py analyze examples/sales/sales.csv --no-llm
 ```

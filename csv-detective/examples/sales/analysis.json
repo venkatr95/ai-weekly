@@ -1,0 +1,442 @@
+{
+  "session_id": "20261204T201638Z-0940a0b5",
+  "created_at": "2026-12-04T20:16:38+00:00",
+  "dataset_profile": {
+    "filename": "sales.csv",
+    "row_count": 8,
+    "column_count": 5,
+    "memory_bytes": 2384,
+    "duplicate_rows": 0,
+    "missing_cells": 0,
+    "missing_percentage": 0.0,
+    "columns": [
+      {
+        "name": "date",
+        "inferred_type": "datetime",
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "unique_count": 8,
+        "statistics": null,
+        "top_values": null,
+        "warnings": [],
+        "redacted": false
+      },
+      {
+        "name": "region",
+        "inferred_type": "categorical",
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "unique_count": 2,
+        "statistics": null,
+        "top_values": {
+          "North": 4,
+          "South": 4
+        },
+        "warnings": [],
+        "redacted": false
+      },
+      {
+        "name": "product",
+        "inferred_type": "categorical",
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "unique_count": 2,
+        "statistics": null,
+        "top_values": {
+          "Product A": 4,
+          "Product B": 4
+        },
+        "warnings": [],
+        "redacted": false
+      },
+      {
+        "name": "units",
+        "inferred_type": "numeric",
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "unique_count": 6,
+        "statistics": {
+          "count": 8,
+          "missing_count": 0,
+          "mean": 21.125,
+          "median": 10.0,
+          "standard_deviation": 31.8946368084488,
+          "minimum": 8.0,
+          "maximum": 100.0,
+          "range": 92.0,
+          "q1": 9.0,
+          "q3": 11.25,
+          "iqr": 2.25,
+          "skewness": 2.8198278394536582,
+          "p05": 8.35,
+          "p25": 9.0,
+          "p50": 10.0,
+          "p75": 11.25,
+          "p95": 69.19999999999996,
+          "zero_count": 0
+        },
+        "top_values": null,
+        "warnings": [],
+        "redacted": false
+      },
+      {
+        "name": "revenue",
+        "inferred_type": "numeric",
+        "null_count": 0,
+        "null_percentage": 0.0,
+        "unique_count": 6,
+        "statistics": {
+          "count": 8,
+          "missing_count": 0,
+          "mean": 211.25,
+          "median": 100.0,
+          "standard_deviation": 318.94636808448803,
+          "minimum": 80.0,
+          "maximum": 1000.0,
+          "range": 920.0,
+          "q1": 90.0,
+          "q3": 112.5,
+          "iqr": 22.5,
+          "skewness": 2.8198278394536587,
+          "p05": 83.5,
+          "p25": 90.0,
+          "p50": 100.0,
+          "p75": 112.5,
+          "p95": 691.9999999999995,
+          "zero_count": 0
+        },
+        "top_values": null,
+        "warnings": [],
+        "redacted": false
+      }
+    ],
+    "sample_records": [
+      {
+        "date": "2026-01-01",
+        "region": "North",
+        "product": "Product A",
+        "units": "10",
+        "revenue": "100"
+      },
+      {
+        "date": "2026-01-02",
+        "region": "North",
+        "product": "Product A",
+        "units": "12",
+        "revenue": "120"
+      },
+      {
+        "date": "2026-01-03",
+        "region": "South",
+        "product": "Product B",
+        "units": "8",
+        "revenue": "80"
+      }
+    ],
+    "encoding": "utf-8",
+    "delimiter": ",",
+    "rejected_rows": 0,
+    "rejection_reasons": {},
+    "warnings": [],
+    "fingerprint": "83ab6862d61fdd8907f4e4846ae234e3087d0fad18e9c8e1bb157fec881efe71",
+    "rows_not_loaded": 0,
+    "sampled": false,
+    "sample_size": null,
+    "sample_seed": null
+  },
+  "findings": [
+    {
+      "finding_id": "outlier-units-iqr",
+      "category": "outlier",
+      "severity": "high",
+      "title": "Unusual units value",
+      "description": "Row 8 has units 100.0. The median is 10.0. The iqr check flagged 1 value(s).",
+      "affected_columns": [
+        "units"
+      ],
+      "affected_rows": [
+        8
+      ],
+      "method": "iqr",
+      "parameters": {
+        "method": "iqr",
+        "quantile_low": 0.25,
+        "quantile_high": 0.75,
+        "multiplier": 1.5
+      },
+      "calculated_values": {
+        "count": 8,
+        "q1": 9.0,
+        "q3": 11.25,
+        "iqr": 2.25,
+        "lower_bound": 5.625,
+        "upper_bound": 14.625,
+        "median": 10.0,
+        "flagged_count": 1,
+        "flagged_values": [
+          100.0
+        ],
+        "flagged_rows": [
+          8
+        ],
+        "deviation_ratio": 10.0
+      },
+      "explanation": "The value 100.0 on row 8 is outside the iqr bounds calculated for units. The median of the analyzed values is 10.0. This may be a real spike or a recording problem. It is not automatically an error.",
+      "limitations": [
+        "An outlier is not a data error. It is a value outside the chosen fence.",
+        "The column has a small number of values, so the fence is descriptive of this file only."
+      ],
+      "sample_size": 8,
+      "missing_treatment": "Rows with a missing value in a required column were left out of that calculation.",
+      "dataset_fingerprint": "83ab6862d61fdd8907f4e4846ae234e3087d0fad18e9c8e1bb157fec881efe71",
+      "rank": 1
+    },
+    {
+      "finding_id": "outlier-revenue-iqr",
+      "category": "outlier",
+      "severity": "high",
+      "title": "Unusual revenue value",
+      "description": "Row 8 has revenue 1000.0. The median is 100.0. The iqr check flagged 1 value(s).",
+      "affected_columns": [
+        "revenue"
+      ],
+      "affected_rows": [
+        8
+      ],
+      "method": "iqr",
+      "parameters": {
+        "method": "iqr",
+        "quantile_low": 0.25,
+        "quantile_high": 0.75,
+        "multiplier": 1.5
+      },
+      "calculated_values": {
+        "count": 8,
+        "q1": 90.0,
+        "q3": 112.5,
+        "iqr": 22.5,
+        "lower_bound": 56.25,
+        "upper_bound": 146.25,
+        "median": 100.0,
+        "flagged_count": 1,
+        "flagged_values": [
+          1000.0
+        ],
+        "flagged_rows": [
+          8
+        ],
+        "deviation_ratio": 10.0
+      },
+      "explanation": "The value 1000.0 on row 8 is outside the iqr bounds calculated for revenue. The median of the analyzed values is 100.0. This may be a real spike or a recording problem. It is not automatically an error.",
+      "limitations": [
+        "An outlier is not a data error. It is a value outside the chosen fence.",
+        "The column has a small number of values, so the fence is descriptive of this file only."
+      ],
+      "sample_size": 8,
+      "missing_treatment": "Rows with a missing value in a required column were left out of that calculation.",
+      "dataset_fingerprint": "83ab6862d61fdd8907f4e4846ae234e3087d0fad18e9c8e1bb157fec881efe71",
+      "rank": 2
+    },
+    {
+      "finding_id": "correlation-units-revenue-pearson",
+      "category": "relationship",
+      "severity": "medium",
+      "title": "units and revenue move together",
+      "description": "The pearson correlation between units and revenue is 1.000000 on 8 complete pairs. In this file, revenue / units equals 10 wherever units is not zero.",
+      "affected_columns": [
+        "units",
+        "revenue"
+      ],
+      "affected_rows": [],
+      "method": "pearson",
+      "parameters": {
+        "threshold": 0.7,
+        "missing_handling": "pairwise complete"
+      },
+      "calculated_values": {
+        "coefficient": 0.9999999999999998,
+        "spearman": 1.0,
+        "sample_size": 8,
+        "missing_pairs": 0,
+        "constant_ratio": 10.0
+      },
+      "explanation": "units and revenue have a pearson correlation of 1.000000 on 8 pairs. In this file, revenue / units equals 10 wherever units is not zero. That pattern is consistent with a fixed relationship in this file. It does not show that one column causes the other.",
+      "limitations": [
+        "Correlation does not establish causation.",
+        "The coefficient describes the rows in this analysis. It is not a population estimate."
+      ],
+      "sample_size": 8,
+      "missing_treatment": "Pairs with a missing value in either column were excluded.",
+      "dataset_fingerprint": "83ab6862d61fdd8907f4e4846ae234e3087d0fad18e9c8e1bb157fec881efe71",
+      "rank": 3
+    },
+    {
+      "finding_id": "short-history-date",
+      "category": "trend",
+      "severity": "informational",
+      "title": "The history is too short for a trend conclusion",
+      "description": "Only 8 dated records are available in date. Any time-based observation is exploratory, not a reliable long-term trend.",
+      "affected_columns": [
+        "date",
+        "revenue"
+      ],
+      "affected_rows": [],
+      "method": "insufficient_history",
+      "parameters": {
+        "minimum_records": 12,
+        "frequency": "D"
+      },
+      "calculated_values": {
+        "record_count": 8,
+        "distinct_timestamps": 8,
+        "earliest": "2026-01-01",
+        "latest": "2026-01-08",
+        "coverage_days": 7,
+        "frequency": "D",
+        "metric": "revenue",
+        "minimum_records_for_trend": 12,
+        "from_period": "2026-01-07",
+        "to_period": "2026-01-08",
+        "before": 1000.0,
+        "after": 90.0,
+        "absolute_change": -910.0,
+        "percentage_change": -0.91
+      },
+      "explanation": "There are 8 dated rows, which is below 12. Do not treat a rise or drop in this file as a stable trend.",
+      "limitations": [
+        "Timestamps are naive. No timezone was assumed.",
+        "A missing calendar date is not proof that an event should have been recorded."
+      ],
+      "sample_size": 8,
+      "missing_treatment": "Rows with a missing value in a required column were left out of that calculation.",
+      "dataset_fingerprint": "83ab6862d61fdd8907f4e4846ae234e3087d0fad18e9c8e1bb157fec881efe71",
+      "rank": 4
+    }
+  ],
+  "suggested_questions": [
+    {
+      "question": "Was the units value 100.0 on row 8 expected?",
+      "rationale": "That row was flagged by iqr. An unusual value can be a real event or a data problem.",
+      "related_findings": [
+        "outlier-units-iqr"
+      ],
+      "required_columns": [
+        "units"
+      ],
+      "analysis_method": "Review the source record and compare it with the median stored on the finding."
+    },
+    {
+      "question": "Was there a promotion, bulk order, or another known reason for units on row 8?",
+      "rationale": "The check only shows that the value is unusual in this file. A business reason would have to come from outside the CSV.",
+      "related_findings": [
+        "outlier-units-iqr"
+      ],
+      "required_columns": [
+        "units"
+      ],
+      "analysis_method": "Compare the flagged row with the source system. Do not infer a cause from the outlier fence."
+    },
+    {
+      "question": "Does a similar units spike appear in other values of region?",
+      "rationale": "The flagged rows may be concentrated in one category.",
+      "related_findings": [
+        "outlier-units-iqr"
+      ],
+      "required_columns": [
+        "units",
+        "region"
+      ],
+      "analysis_method": "Group units by region and repeat the iqr check."
+    },
+    {
+      "question": "Was the revenue value 1000.0 on row 8 expected?",
+      "rationale": "That row was flagged by iqr. An unusual value can be a real event or a data problem.",
+      "related_findings": [
+        "outlier-revenue-iqr"
+      ],
+      "required_columns": [
+        "revenue"
+      ],
+      "analysis_method": "Review the source record and compare it with the median stored on the finding."
+    },
+    {
+      "question": "Was there a promotion, bulk order, or another known reason for revenue on row 8?",
+      "rationale": "The check only shows that the value is unusual in this file. A business reason would have to come from outside the CSV.",
+      "related_findings": [
+        "outlier-revenue-iqr"
+      ],
+      "required_columns": [
+        "revenue"
+      ],
+      "analysis_method": "Compare the flagged row with the source system. Do not infer a cause from the outlier fence."
+    },
+    {
+      "question": "Does a similar revenue spike appear in other values of region?",
+      "rationale": "The flagged rows may be concentrated in one category.",
+      "related_findings": [
+        "outlier-revenue-iqr"
+      ],
+      "required_columns": [
+        "revenue",
+        "region"
+      ],
+      "analysis_method": "Group revenue by region and repeat the iqr check."
+    },
+    {
+      "question": "Is revenue always calculated from units with the same rate?",
+      "rationale": "The paired rows in this file share a constant ratio. That is a hypothesis about the source system, not a demonstrated formula.",
+      "related_findings": [
+        "correlation-units-revenue-pearson"
+      ],
+      "required_columns": [
+        "units",
+        "revenue"
+      ],
+      "analysis_method": "Divide revenue by units on rows that were not in this file and see whether the ratio stays constant."
+    },
+    {
+      "question": "Is a longer extract available before treating a change as a trend?",
+      "rationale": "This file has 8 dated rows, which is below the trend minimum.",
+      "related_findings": [
+        "short-history-date"
+      ],
+      "required_columns": [
+        "date",
+        "revenue"
+      ],
+      "analysis_method": "Repeat the period aggregation on a longer date range."
+    }
+  ],
+  "analysis_metadata": {
+    "provider": "heuristic",
+    "outlier_method": "iqr",
+    "outlier_threshold": null,
+    "iqr_multiplier": 1.5,
+    "z_threshold": 3.0,
+    "modified_z_threshold": 3.5,
+    "max_rows": 100000,
+    "sample_size": null,
+    "seed": 0,
+    "correlation_threshold": 0.7,
+    "rare_category_threshold": 0.05,
+    "high_missing_threshold": 0.2,
+    "minimum_trend_records": 12,
+    "date_column": null,
+    "target_column": null,
+    "group_column": null,
+    "key_column": null,
+    "column_types": {},
+    "non_negative_columns": [],
+    "XAI_MODEL": "grok-4.7",
+    "XAI_API_KEY": "unset"
+  },
+  "limitations": [
+    "Figures in this report come from the Python calculations stored on each finding.",
+    "Descriptive statistics are not statistical inference.",
+    "An unusual value is not automatically an error.",
+    "A correlation does not establish causation.",
+    "The language model, when used, may rephrase a finding. It does not replace the calculated values."
+  ],
+  "comparison": null,
+  "provider": "heuristic"
+}

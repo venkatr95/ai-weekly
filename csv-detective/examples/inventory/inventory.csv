@@ -1,0 +1,5 @@
+sku,quantity,status
+A1,10,ok
+A2,not_a_number,ok
+A3,12,ok
+A4,11,OK
