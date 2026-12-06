@@ -1,0 +1,98 @@
+{
+  "cases": [
+    {
+      "name": "pricing",
+      "previous": "pricing/before.html",
+      "current": "pricing/after.html",
+      "closed": true,
+      "expected_ignored_reasons": ["dynamic_timestamp", "navigation", "whitespace", "tracking_parameter"],
+      "expected_substantive": [
+        {
+          "category": "pricing",
+          "importance": "high",
+          "change_type": "modified",
+          "section": "Starter Plan",
+          "percent": 20,
+          "text": "€10 per month"
+        },
+        {
+          "category": "product_features",
+          "importance": "medium",
+          "change_type": "added",
+          "section": "Professional Plan",
+          "text": "Advanced analytics included"
+        }
+      ]
+    },
+    {
+      "name": "policy",
+      "previous": "policy/before.html",
+      "current": "policy/after.html",
+      "closed": true,
+      "expected_substantive": [
+        {
+          "category": "policy",
+          "importance": "high",
+          "change_type": "modified",
+          "section": "Refunds",
+          "percent": 53.3,
+          "text": "30 days"
+        }
+      ]
+    },
+    {
+      "name": "api",
+      "previous": "api/before.html",
+      "current": "api/after.html",
+      "closed": true,
+      "expected_substantive": [
+        {
+          "category": "api",
+          "importance": "high",
+          "change_type": "modified",
+          "section": "List users",
+          "percent": 75,
+          "text": "100 items"
+        },
+        {
+          "category": "technical",
+          "importance": "high",
+          "change_type": "modified",
+          "section": "List users",
+          "text": "3.10"
+        }
+      ]
+    },
+    {
+      "name": "removal",
+      "previous": "removal/before.html",
+      "current": "removal/after.html",
+      "closed": true,
+      "expected_substantive": [
+        {
+          "category": "availability",
+          "importance": "critical",
+          "change_type": "modified",
+          "section": "Export",
+          "text": "discontinued"
+        }
+      ]
+    },
+    {
+      "name": "noise",
+      "previous": "noise/before.html",
+      "current": "noise/after.html",
+      "closed": true,
+      "expected_ignored_reasons": ["dynamic_timestamp", "navigation", "whitespace", "tracking_parameter"],
+      "expected_substantive": []
+    },
+    {
+      "name": "empty",
+      "previous": "empty/before.html",
+      "current": "empty/after.html",
+      "closed": true,
+      "expected_unreliable": true,
+      "expected_substantive": []
+    }
+  ]
+}
